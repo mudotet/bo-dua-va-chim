@@ -2,7 +2,7 @@
 
 A 90s pastel-desktop outfit picker. Mix and match clothes from your closet on a 3D chibi doll, with soft ASMR sounds.
 
-**Live:** LIVE_URL
+**Live:** https://bo-dua-va-chim.vercel.app
 
 ![The desktop: dressing room, closet and Sún the cat](docs/screenshots/desktop.png)
 
