@@ -101,3 +101,18 @@ describe('rankFor', () => {
     expect(rankFor(10)).toMatch(/Thử lại/)
   })
 })
+
+describe('comment wording', () => {
+  it('never doubles an article or says jeans twice for one piece', () => {
+    const weathers = ['sunny', 'hot', 'rainy', 'cold'] as const
+    for (const item of DEMO_CLOSET) {
+      for (const [i, w] of weathers.entries()) {
+        const v = judgeOutfit([item], w, 'casual', seededRandom(i + 1))
+        for (const text of [...v.scores.map((s) => s.comment), ...v.banter.map((b) => b.text)]) {
+          expect(text, text).not.toMatch(/(^|\s)(cái|đôi|chiếc) \2(\s|$)/iu)
+          expect(text, text).not.toMatch(/jeans xanh jeans/)
+        }
+      }
+    }
+  })
+})

@@ -373,9 +373,13 @@ function Director({ shot, shared }: { shot: Shot; shared: Shared }) {
         break
       }
       default: {
-        const dist = Math.max(7.4, 8.4 / (0.73 * aspect))
-        wantPos.set(1.5 + Math.sin(t * 0.25) * 0.35, 1.5 + dist * 0.09, dist)
-        wantLook.set(1.5, 1.05, -0.5)
+        // Fit Mai Chi (x -1.4) and the whole judges' table (to x 4.65) across the screen.
+        // Tall phone screens get a higher, downward view so the street fills the height.
+        const portrait = aspect < 0.85
+        const dist = portrait ? 9.6 / (0.73 * aspect) : Math.max(7.4, 8.4 / (0.73 * aspect))
+        const sway = portrait ? 0.15 : 0.35
+        wantPos.set(1.6 + Math.sin(t * 0.25) * sway, portrait ? 1.2 + dist * 0.42 : 1.5 + dist * 0.09, portrait ? dist * 0.92 : dist)
+        wantLook.set(1.6, portrait ? 0.2 : 1.05, portrait ? -1.5 : -0.5)
       }
     }
     const k = reducedMotion ? 1 : 1 - Math.exp(-dt * (shot.kind === 'follow' ? 9 : 2.8))

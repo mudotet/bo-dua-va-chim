@@ -96,7 +96,12 @@ export function colorVi(hex: string): string {
   return 'hồng'
 }
 
-const itemVi = (i: ClothingItem) => `${KIND_VI[i.kind]} ${colorVi(i.color)}`
+const itemVi = (i: ClothingItem) => {
+  const kind = KIND_VI[i.kind]
+  const color = colorVi(i.color)
+  // "quần jeans xanh jeans" says jeans twice: denim blue jeans are just "quần jeans xanh"
+  return color === 'xanh jeans' && kind.includes('jeans') ? `${kind} xanh` : `${kind} ${color}`
+}
 
 /* ---------------- outfit facts ---------------- */
 

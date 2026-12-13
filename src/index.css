@@ -246,3 +246,10 @@
   .sun, .sun *, .sun-zzz { animation: none !important; }
   .sun-walk .sun-legs-n, .sun-carried .sun-legs-n { visibility: visible; }
 }
+
+/* iPhone: Safari zooms the page when a field under 16px gets focus. Unlayered so it beats text-sm. */
+@media (max-width: 767px) {
+  .field {
+    font-size: 16px;
+  }
+}

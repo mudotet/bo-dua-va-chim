@@ -77,7 +77,7 @@ export function Desktop() {
   return (
     <div className="desktop-bg flex h-full flex-col">
       {mobile && (
-        <header className="bevel-out z-[500] flex h-12 shrink-0 items-center justify-between border-b-2 border-grape bg-milk px-3">
+        <header className="bevel-out z-[500] flex h-[calc(3rem+env(safe-area-inset-top))] shrink-0 items-center justify-between border-b-2 border-grape bg-milk px-[max(0.75rem,env(safe-area-inset-left))] pt-[env(safe-area-inset-top)]">
           <Logo size="sm" />
           <div className="flex items-center gap-1">
             <SunCat mobile />
