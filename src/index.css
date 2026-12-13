@@ -1,0 +1,248 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lilac: #c9c3f5;
+  --color-lilac-deep: #a99ff0;
+  --color-milk: #fff8fd;
+  --color-blush: #ffe3f0;
+  --color-bubblegum: #ff7eb6;
+  --color-lavender: #a98bff;
+  --color-mint: #8eebc8;
+  --color-butter: #ffe98a;
+  --color-grape: #3b2560;
+  --color-grape-soft: #6b5394;
+  --color-shade: #8a6fb3;
+
+  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-round: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-round);
+    color: var(--color-grape);
+    background-color: var(--color-lilac);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  :focus-visible {
+    outline: 2px dashed var(--color-bubblegum);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-bubblegum);
+    color: white;
+  }
+}
+
+@layer components {
+  /* Dotted pastel desktop with soft sparkle stars. */
+  .desktop-bg {
+    background-color: var(--color-lilac);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.55) 1.2px, transparent 0),
+      radial-gradient(ellipse at 20% 15%, rgb(255 233 240 / 0.7), transparent 55%),
+      radial-gradient(ellipse at 85% 80%, rgb(190 245 225 / 0.55), transparent 50%);
+    background-size: 18px 18px, 100% 100%, 100% 100%;
+  }
+
+  /* Win98 bevels, retinted: white highlight, grape-lavender shadow. */
+  .bevel-out {
+    box-shadow:
+      inset -2px -2px 0 var(--color-shade),
+      inset 2px 2px 0 #ffffff,
+      inset -4px -4px 0 #d9ccf2,
+      inset 4px 4px 0 #fff1fa;
+  }
+  .bevel-in {
+    box-shadow:
+      inset 2px 2px 0 var(--color-shade),
+      inset -2px -2px 0 #ffffff,
+      inset 4px 4px 0 #d9ccf2;
+  }
+
+  .win {
+    background: var(--color-milk);
+    border: 2px solid var(--color-grape);
+    border-radius: 10px 10px 6px 6px;
+    box-shadow: 5px 5px 0 rgb(59 37 96 / 0.22);
+  }
+  .win-title {
+    background: linear-gradient(90deg, var(--color-bubblegum), var(--color-lavender));
+    color: white;
+    font-family: var(--font-pixel);
+    /* solid grape outline keeps white pixel text readable on the pastel gradient */
+    text-shadow:
+      1px 0 0 var(--color-grape),
+      -1px 0 0 var(--color-grape),
+      0 1px 0 var(--color-grape),
+      0 -1px 0 var(--color-grape),
+      1px 1px 0 var(--color-grape);
+    border-bottom: 2px solid var(--color-grape);
+    border-radius: 8px 8px 0 0;
+  }
+  .win-title[data-inactive='true'] {
+    background: linear-gradient(90deg, #eadcf2, #dcd3f5);
+    color: var(--color-grape-soft);
+    text-shadow: none;
+  }
+
+  .btn {
+    font-family: var(--font-pixel);
+    background: var(--color-milk);
+    color: var(--color-grape);
+    border: 2px solid var(--color-grape);
+    border-radius: 6px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 80ms ease;
+    box-shadow:
+      inset -2px -2px 0 #d9ccf2,
+      inset 2px 2px 0 #ffffff,
+      2px 2px 0 var(--color-grape);
+  }
+  .btn:hover {
+    background: #fff;
+  }
+  .btn:active,
+  .btn[aria-pressed='true'] {
+    transform: translate(2px, 2px);
+    box-shadow:
+      inset 2px 2px 0 #d9ccf2,
+      0 0 0 var(--color-grape);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-mint {
+    background: var(--color-mint);
+  }
+  .btn-mint:hover {
+    background: #a6f3d6;
+  }
+  .btn-pink {
+    background: var(--color-bubblegum);
+    color: var(--color-grape);
+  }
+  .btn-pink:hover {
+    background: #ff92c2;
+  }
+  .btn-butter {
+    background: var(--color-butter);
+  }
+
+  /* Tiny square title-bar buttons. */
+  .tb-btn {
+    width: 22px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    background: var(--color-milk);
+    color: var(--color-grape);
+    border: 2px solid var(--color-grape);
+    border-radius: 5px;
+    font-family: var(--font-pixel);
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .tb-btn:active {
+    transform: translate(1px, 1px);
+  }
+
+  .field {
+    background: white;
+    border: 2px solid var(--color-grape);
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+    font-family: var(--font-round);
+    color: var(--color-grape);
+  }
+  .field:focus-visible {
+    outline: 2px dashed var(--color-bubblegum);
+  }
+
+  .chip {
+    font-family: var(--font-pixel);
+    border: 2px solid var(--color-grape);
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    background: white;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--color-butter);
+    box-shadow: inset 0 -3px 0 rgb(59 37 96 / 0.15);
+  }
+
+  /* Hearts and stars that drift up the desktop. */
+  .floaty {
+    opacity: 0;
+    text-shadow: 1px 1px 0 rgb(59 37 96 / 0.25);
+    animation: floaty linear infinite;
+    /* own compositor layer: the browser moves a cached bitmap instead of repainting text each frame */
+    will-change: transform, opacity;
+    contain: layout paint;
+  }
+  @keyframes floaty {
+    0% { transform: translateY(0) rotate(-8deg); opacity: 0; }
+    15% { opacity: 0.75; }
+    50% { transform: translateY(-28vh) rotate(8deg) translateX(14px); }
+    85% { opacity: 0.6; }
+    100% { transform: translateY(-58vh) rotate(-6deg); opacity: 0; }
+  }
+
+  /* Pastel scrollbars. */
+  .scroll-cute {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-lavender) var(--color-blush);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Sún the cat (pixel art: poses swap frames, no smooth rotation) ---------- */
+.sun { image-rendering: pixelated; }
+.sun-legs-a, .sun-legs-b { visibility: hidden; }
+.sun-walk .sun-legs-n, .sun-carried .sun-legs-n { visibility: hidden; }
+.sun-walk .sun-legs-a, .sun-carried .sun-legs-a { animation: sun-frame-a 0.36s steps(1) infinite; }
+.sun-walk .sun-legs-b, .sun-carried .sun-legs-b { animation: sun-frame-b 0.36s steps(1) infinite; }
+.sun-carried .sun-legs-a, .sun-carried .sun-legs-b { animation-duration: 0.2s; } /* paddling in the air */
+.sun-jump .sun-legs-n { visibility: hidden; }
+.sun-jump .sun-legs-b { visibility: visible; } /* legs tucked mid-leap */
+.sun-tail { animation: sun-wag 1.4s steps(1) infinite; }
+.sun-happy .sun-tail { animation-duration: 0.3s; }
+.sun-walk .sun-head { animation: sun-bob 0.36s steps(1) infinite; }
+.sun-groom .sun-head, .sun-groom .sun-paw { animation: sun-bob 0.5s steps(1) infinite; }
+.sun-happy { animation: sun-hop 0.48s steps(4) 2; }
+.sun-carried { transform: translateY(-14px); }
+.sun-zzz { animation: sun-zzz 2.4s steps(6) infinite; }
+@keyframes sun-frame-a { 0% { visibility: visible; } 50% { visibility: hidden; } }
+@keyframes sun-frame-b { 0% { visibility: hidden; } 50% { visibility: visible; } }
+@keyframes sun-wag { 0% { transform: translate(0, 0); } 50% { transform: translate(1px, 0); } }
+@keyframes sun-bob { 0% { transform: translate(0, 0); } 50% { transform: translate(0, 1px); } }
+@keyframes sun-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+@keyframes sun-zzz { 0% { transform: translate(0, 4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(8px, -10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sun, .sun *, .sun-zzz { animation: none !important; }
+  .sun-walk .sun-legs-n, .sun-carried .sun-legs-n { visibility: visible; }
+}
